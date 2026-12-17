@@ -65,6 +65,21 @@ def _run_gui() -> None:
 
     base_dir = _base_dir()
 
+    if getattr(sys, "frozen", False):
+        qt_bin = base_dir / "PyQt6" / "Qt6" / "bin"
+        if qt_bin.is_dir():
+            os.environ["PATH"] = str(qt_bin) + os.pathsep + os.environ.get("PATH", "")
+            if hasattr(os, "add_dll_directory"):
+                try:
+                    os.add_dll_directory(str(qt_bin))
+                except OSError:
+                    pass
+        qt_plugins = base_dir / "PyQt6" / "Qt6" / "plugins"
+        if qt_plugins.is_dir():
+            os.environ["QT_PLUGIN_PATH"] = str(qt_plugins)
+            if (qt_plugins / "platforms").is_dir():
+                os.environ["QT_QPA_PLATFORM_PLUGIN_PATH"] = str(qt_plugins / "platforms")
+
     from PyQt6.QtGui import QIcon
     from PyQt6.QtWidgets import QApplication
     from app.gui.main_window import AppWindow

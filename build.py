@@ -77,6 +77,14 @@ def build() -> None:
     if icon_path.exists():
         cmd.extend(["--icon", str(icon_path), "--add-data", f"{icon_path};."])
 
+    # Bundle essential PyQt6 Qt6 platform/style/image plugins so GUI boots cleanly on every Windows PC
+    import PyQt6
+    qt_plugins_root = Path(PyQt6.__file__).parent / "Qt6" / "plugins"
+    for sub in ("platforms", "styles", "imageformats", "iconengines"):
+        sub_dir = qt_plugins_root / sub
+        if sub_dir.is_dir():
+            cmd.extend(["--add-binary", f"{sub_dir};PyQt6/Qt6/plugins/{sub}"])
+
     # Auto-include Conda/Anaconda runtime DLLs (ffi, sqlite3, bz2, lzma, openssl) if present
     conda_bin = Path(sys.base_prefix) / "Library" / "bin"
     if conda_bin.is_dir():

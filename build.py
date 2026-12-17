@@ -1,0 +1,95 @@
+"""
+Build a standalone portable Windows executable (MT5_Connect_MCP.exe)
+bundling the PyQt6 Setup GUI + metatrader-mcp-server + tradememory-protocol.
+
+Usage:
+    pip install -r requirements.txt pyinstaller
+    python build.py
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+PROJECT_DIR = Path(__file__).parent
+OUTPUT_NAME = "MT5_Connect_MCP"
+
+
+def build() -> None:
+    collect_pkgs = [
+        "metatrader_mcp",
+        "metatrader_client",
+        "tradememory",
+        "fastmcp",
+        "mcp",
+        "click",
+        "dotenv",
+        "httpx",
+        "httpcore",
+        "pydantic",
+        "pydantic_settings",
+        "starlette",
+        "sse_starlette",
+        "anyio",
+    ]
+    hidden_imports = [
+        "PyQt6",
+        "MetaTrader5",
+        "metatrader_mcp.cli",
+        "metatrader_mcp.server",
+        "tradememory.mcp_server",
+        "uvicorn",
+        "uvicorn.logging",
+        "uvicorn.loops.auto",
+        "uvicorn.protocols.http.auto",
+        "uvicorn.lifespan.on",
+    ]
+    excludes = [
+        "torch",
+        "scipy",
+        "matplotlib",
+        "cv2",
+        "sklearn",
+        "tensorflow",
+        "tkinter",
+        "pytest",
+        "PySide6",
+        "PyQt5",
+    ]
+
+    cmd = [
+        sys.executable,
+        "-m",
+        "PyInstaller",
+        "--noconfirm",
+        "--clean",
+        "--onefile",
+        "--windowed",
+        "--name",
+        OUTPUT_NAME,
+        "--add-data",
+        f"{PROJECT_DIR / 'app' / 'gui' / 'style.qss'};app/gui",
+    ]
+
+    icon_path = PROJECT_DIR / "app_icon.ico"
+    if icon_path.exists():
+        cmd.extend(["--icon", str(icon_path), "--add-data", f"{icon_path};."])
+
+    for pkg in collect_pkgs:
+        cmd.extend(["--collect-all", pkg])
+    for mod in hidden_imports:
+        cmd.extend(["--hidden-import", mod])
+    for ex in excludes:
+        cmd.extend(["--exclude-module", ex])
+
+    cmd.append(str(PROJECT_DIR / "main.py"))
+
+    print("Building standalone executable:", OUTPUT_NAME)
+    subprocess.check_call(cmd, cwd=str(PROJECT_DIR))
+    print(f"Done -> {PROJECT_DIR / 'dist' / (OUTPUT_NAME + '.exe')}")
+
+
+if __name__ == "__main__":
+    build()

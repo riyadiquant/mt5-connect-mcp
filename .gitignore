@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+build/
+dist/
+*.spec
+*.log
+.env
+.mt5mcp/
+*.db
+*.sqlite3

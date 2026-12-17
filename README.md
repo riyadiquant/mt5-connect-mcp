@@ -108,14 +108,13 @@ The compiled portable executable is created at `dist/MT5_Connect_MCP.exe`.
 
 ---
 
-## Upstream Credits & License
+## Legal, Privacy, License & Disclaimers
 
-Built by **Riyadiquant Software** under the **MIT License**.
+- **Publisher:** **Riyadiquant Software** (`© 2026`)
+- **Open-Source License ([LICENSE](LICENSE)):** Licensed under the **MIT License**.
+- **Privacy Policy ([PRIVACY.md](PRIVACY.md)):** Runs **100% locally** with zero telemetry, zero remote license checks, and zero data collection by Riyadiquant Software.
+- **Upstream Open-Source Credits ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)):** Wraps [`ariadng/metatrader-mcp-server`](https://github.com/ariadng/metatrader-mcp-server) *(MIT License)* and [`mnemox-ai/tradememory-protocol`](https://github.com/mnemox-ai/tradememory-protocol) *(MIT License — Copyright © 2026 Sean / Mnemox)*.
 
-This utility wraps and configures two official open-source MIT-licensed MCP servers:
-- **MetaTrader MCP Server:** [`ariadng/metatrader-mcp-server`](https://github.com/ariadng/metatrader-mcp-server) *(MIT License)*
-- **TradeMemory Protocol:** [`mnemox-ai/tradememory-protocol`](https://github.com/mnemox-ai/tradememory-protocol) *(MIT License — Copyright © 2026 Sean / Mnemox)*
-
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) for full attribution and license terms.
-
-> **Disclaimer:** *MetaTrader 5 (MT5)* is a trademark of MetaQuotes Ltd. This open-source utility is an independent local Model Context Protocol (MCP) configuration helper and does not provide financial advice or trading guarantees.
+> **"AS IS" / NO WARRANTY & RISK DISCLAIMER:**  
+> THIS SOFTWARE IS PROVIDED **"AS IS"**, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, OR NON-INFRINGEMENT.  
+> MT5 Connect MCP is strictly a local Model Context Protocol (MCP) configuration helper and does **not** provide financial advice, investment management, trading signals, or profit guarantees. Automated or AI-assisted trading in Forex, CFDs, and Crypto carries extreme risk of total capital loss. Users assume 100% responsibility for all API keys, MT5 credentials, AI prompts, and trading actions executed through connected AI clients. *MetaTrader 5 (MT5)* is a trademark of MetaQuotes Ltd.; this project is independent and not affiliated with or endorsed by MetaQuotes Ltd.

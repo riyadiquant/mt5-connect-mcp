@@ -77,6 +77,27 @@ def build() -> None:
     if icon_path.exists():
         cmd.extend(["--icon", str(icon_path), "--add-data", f"{icon_path};."])
 
+    # Auto-include Conda/Anaconda runtime DLLs (ffi, sqlite3, bz2, lzma, openssl) if present
+    conda_bin = Path(sys.base_prefix) / "Library" / "bin"
+    if conda_bin.is_dir():
+        for dll_name in (
+            "ffi.dll",
+            "ffi-7.dll",
+            "ffi-8.dll",
+            "sqlite3.dll",
+            "libbz2.dll",
+            "LIBBZ2.dll",
+            "liblzma.dll",
+            "libssl-1_1-x64.dll",
+            "libcrypto-1_1-x64.dll",
+            "libssl-3-x64.dll",
+            "libcrypto-3-x64.dll",
+            "libexpat.dll",
+        ):
+            dll_path = conda_bin / dll_name
+            if dll_path.is_file():
+                cmd.extend(["--add-binary", f"{dll_path};."])
+
     for pkg in collect_pkgs:
         cmd.extend(["--collect-all", pkg])
     for mod in hidden_imports:

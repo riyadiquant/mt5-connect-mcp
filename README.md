@@ -1,38 +1,78 @@
-# MT5 Connect MCP — Pure MetaTrader 5 + TradeMemory Auto-Setup
+<p align="center">
+  <img src="docs/logo.png" alt="MT5 Connect MCP Official Icon" width="128" />
+</p>
 
-A lightweight, **pure MCP connection & auto-configuration desktop utility** that connects **MetaTrader 5 (MT5)** and optional **TradeMemory Protocol** via **Model Context Protocol (MCP)** to your favorite AI coding and agent platforms — with **zero extra strategy/EA bloat**.
+<h1 align="center">MT5 Connect MCP</h1>
 
-Built by **Riyadiquant Software** · **MIT License**
+<p align="center">
+  <strong>Pure MetaTrader 5 + TradeMemory Protocol MCP Auto-Setup Utility</strong><br/>
+  Connect MetaTrader 5 directly to <strong>Google Antigravity</strong>, <strong>Claude Desktop</strong>, <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Windsurf</strong>, <strong>VS Code</strong>, and <strong>OpenAI Codex</strong> in 30 seconds — zero EA/strategy bloat.
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/riyadiquant/mt5-connect-mcp/releases/latest">
+    <img src="https://img.shields.io/github/v/release/riyadiquant/mt5-connect-mcp?style=for-the-badge&color=00F0FF&label=Latest%20Release" alt="Latest Release" />
+  </a>
+  <a href="https://github.com/riyadiquant/mt5-connect-mcp/releases/latest/download/MT5_Connect_MCP.exe">
+    <img src="https://img.shields.io/badge/Windows-Download%20Portable%20EXE-22C55E?style=for-the-badge&logo=windows&logoColor=white" alt="Download Portable EXE" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge" alt="MIT License" />
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.10%20--%203.12-1E293B?style=for-the-badge&logo=python&logoColor=00F0FF" alt="Python 3.10-3.12" />
+</p>
 
-## Supported AI Platforms (1-Click Auto-Configure)
-
-| AI Platform | Config File Managed Automatically | Format |
-| :--- | :--- | :--- |
-| **Google Antigravity** | `~/.gemini/antigravity/mcp_config.json` (or `~/.gemini/config/mcp_config.json`) | JSON |
-| **Claude Desktop** | `%APPDATA%\Claude\claude_desktop_config.json` | JSON |
-| **Claude Code CLI** | `~/.claude.json` | JSON |
-| **Cursor** | `~/.cursor/mcp.json` | JSON |
-| **Windsurf** | `~/.codeium/windsurf/mcp_config.json` | JSON |
-| **VS Code (GitHub Copilot)** | `%APPDATA%\Code\User\mcp.json` | JSON |
-| **OpenAI Codex CLI** | `~/.codex/config.toml` | TOML |
-
----
-
-## What This Tool Does (Pure MCP Only)
-
-1. **Auto-Detect & Verify MetaTrader 5:** Automatically finds `terminal64.exe` (Standard or Portable), verifies your MT5 Login / Password / Broker Server, and resolves Windows short paths safely.
-2. **Safe 1-Click MCP Config Generation:**
-   - Previews the exact JSON/TOML configuration with your password masked.
-   - Automatically creates a timestamped backup (`*.backup_YYYYMMDD_HHMMSS.*`) before modifying any existing AI platform config.
-   - Merges cleanly without erasing your other installed MCP servers.
-3. **Optional TradeMemory Protocol MCP Toggle:** Check or uncheck **Include TradeMemory Protocol MCP (`tradememory`)** to configure persistent trading memory & decision audit trails alongside `metatrader` in one click.
-4. **Local SSE MCP Launcher + Live Logs:** Optionally start/stop `metatrader-mcp-server` in local SSE mode (`http://127.0.0.1:8080/sse`) with live stderr logs for debugging.
+<p align="center">
+  <img src="docs/banner.png" alt="MT5 Connect MCP Architecture Overview" width="920" />
+</p>
 
 ---
 
-## Quick Start (Windows + Python 3.10–3.12)
+## Direct Download (Zero Python Setup Required)
+
+| Package | Platform | Download | Notes |
+| :--- | :--- | :--- | :--- |
+| **MT5_Connect_MCP.exe** | Windows 10 / 11 (x64) | [Download Portable EXE (Latest)](https://github.com/riyadiquant/mt5-connect-mcp/releases/latest/download/MT5_Connect_MCP.exe) | Self-contained portable app bundling GUI + `metatrader-mcp-server` + `tradememory-protocol` |
+| **Python Source** | Windows 10 / 11 (Python 3.10–3.12) | `git clone https://github.com/riyadiquant/mt5-connect-mcp.git` | Clean lightweight source — installs upstream MCP servers directly from PyPI |
+
+---
+
+## Why MT5 Connect MCP?
+
+Manually configuring MetaTrader 5 MCP servers across multiple AI clients is error-prone (escaping Windows paths with spaces, handling JSON vs TOML schemas, breaking existing MCP servers, or wiring TradeMemory separately).
+
+**MT5 Connect MCP** focuses **100% on clean MCP connectivity** — nothing else:
+- **Zero Strategy / EA Bloat:** No indicators, no chart daemons, no hidden trading scripts — purely a bridge and auto-configurator for MCP.
+- **Auto-Detect Standard & Portable MT5:** Automatically locates `terminal64.exe`, verifies your MT5 credentials live, and converts paths with spaces into safe Windows short paths.
+- **Safe Non-Destructive Config Writer:** Always previews the masked JSON/TOML output, automatically creates a timestamped backup (`*.backup_YYYYMMDD_HHMMSS.*`), and merges `metatrader` (+ optional `tradememory`) without wiping your other MCP servers.
+- **Optional TradeMemory Protocol Toggle:** Enable or disable `tradememory-protocol` (persistent episodic/semantic trading memory + SHA-256 decision audit trail) with a single checkbox.
+- **Built-In Local SSE Runner + Live Logs:** Test your MT5 MCP connection in local SSE mode (`http://127.0.0.1:8080/sse`) and inspect stderr logs directly inside the app.
+
+---
+
+## Supported AI Platforms (7 Clients)
+
+| AI Platform | Auto-Managed Config File | Schema | Root Key |
+| :--- | :--- | :--- | :--- |
+| **Google Antigravity** | `~/.gemini/antigravity/mcp_config.json` *(or `~/.gemini/config/mcp_config.json`)* | JSON | `mcpServers` |
+| **Claude Desktop** | `%APPDATA%\Claude\claude_desktop_config.json` | JSON | `mcpServers` |
+| **Claude Code CLI** | `~/.claude.json` | JSON | `mcpServers` |
+| **Cursor** | `~/.cursor/mcp.json` | JSON | `mcpServers` |
+| **Windsurf** | `~/.codeium/windsurf/mcp_config.json` | JSON | `mcpServers` |
+| **VS Code (GitHub Copilot)** | `%APPDATA%\Code\User\mcp.json` | JSON | `servers` |
+| **OpenAI Codex CLI** | `~/.codex/config.toml` | TOML | `mcp_servers` |
+
+---
+
+## 3-Step Setup Workflow
+
+1. **Step 1 — Connect MetaTrader 5:** Enter your MT5 Account Login, Password, and Broker Server. Your `terminal64.exe` path is auto-detected (or browse manually for Portable MT5 installations). Click **Verify & Connect MetaTrader 5**.
+2. **Step 2 — Select AI Platform:** Pick **Google Antigravity**, **Claude Desktop**, **Claude Code**, **Cursor**, **Windsurf**, **VS Code**, or **OpenAI Codex**. Existing config files are highlighted automatically.
+3. **Step 3 — Auto-Configure & Restart:** Toggle **Include TradeMemory Protocol MCP** if desired, inspect the masked config preview, click **Auto-Configure (Backup & Write MCP Config File)**, and restart/reload your AI client.
+
+---
+
+## Running or Building from Source
 
 ```bash
 git clone https://github.com/riyadiquant/mt5-connect-mcp.git
@@ -43,23 +83,25 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Or simply double-click `RUN_APP.bat`.
+Or double-click `RUN_APP.bat`.
 
-### Build a Standalone Portable `.exe` (Optional)
+### Build Standalone Portable `.exe`
 ```bash
 pip install pyinstaller
 python build.py
 ```
-The compiled portable executable is saved to `dist/MT5_Connect_MCP.exe`.
+The compiled portable executable is created at `dist/MT5_Connect_MCP.exe`.
 
 ---
 
-## Upstream Credits & Open-Source Attributions
+## Upstream Credits & License
 
-This project is a clean GUI setup wrapper that connects two open-source MIT-licensed MCP servers:
-- **MetaTrader MCP Server:** [`ariadng/metatrader-mcp-server`](https://github.com/ariadng/metatrader-mcp-server) (MIT License)
-- **TradeMemory Protocol:** [`mnemox-ai/tradememory-protocol`](https://github.com/mnemox-ai/tradememory-protocol) (MIT License)
+Built by **Riyadiquant Software** under the **MIT License**.
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) for full details.
+This utility wraps and configures two official open-source MIT-licensed MCP servers:
+- **MetaTrader MCP Server:** [`ariadng/metatrader-mcp-server`](https://github.com/ariadng/metatrader-mcp-server) *(MIT License)*
+- **TradeMemory Protocol:** [`mnemox-ai/tradememory-protocol`](https://github.com/mnemox-ai/tradememory-protocol) *(MIT License — Copyright © 2026 Sean / Mnemox)*
 
-> **Disclaimer:** *MetaTrader 5 (MT5)* is a trademark of MetaQuotes Ltd. This tool is strictly a local Model Context Protocol (MCP) connectivity helper and does not provide financial advice or automated trading guarantees.
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) for full attribution and license terms.
+
+> **Disclaimer:** *MetaTrader 5 (MT5)* is a trademark of MetaQuotes Ltd. This open-source utility is an independent local Model Context Protocol (MCP) configuration helper and does not provide financial advice or trading guarantees.

@@ -26,6 +26,20 @@
   <img src="docs/banner.png" alt="MT5 Connect MCP Architecture Overview" width="920" />
 </p>
 
+### Official Full-Feature Product Demo (78s Narrated HD Reels · 1080×1920 60fps)
+
+<p align="center">
+  <a href="https://github.com/riyadiquant/mt5-connect-mcp/releases/latest/download/MT5-Connect-MCP-Demo-Reels.mp4">
+    <img src="docs/demo-preview.gif" alt="MT5 Connect MCP Animated Demo Preview" width="300" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/riyadiquant/mt5-connect-mcp/releases/latest/download/MT5-Connect-MCP-Demo-Reels.mp4">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Full%20Narrated%20HD%20Demo-1080x1920%2060fps%20MP4-00F0FF?style=for-the-badge&logo=youtube&logoColor=061019" alt="Watch Full Narrated HD Demo MP4" />
+  </a>
+</p>
+
 ---
 
 ## Direct Download (Zero Python Setup Required)
